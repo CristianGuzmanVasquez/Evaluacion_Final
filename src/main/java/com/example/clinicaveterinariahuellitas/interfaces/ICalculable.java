@@ -1,4 +1,4 @@
-package com.example.clinicaveterinariahuellitas.model;
+package com.example.clinicaveterinariahuellitas.interfaces;
 
 public interface ICalculable {
 
