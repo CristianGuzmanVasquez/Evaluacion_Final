@@ -1,17 +1,20 @@
 package com.example.clinicaveterinariahuellitas.model;
 
-import java.time.LocalDate;
+import com.example.clinicaveterinariahuellitas.interfaces.ICalculable;
 
-public class Vacunacion extends Atencion implements ICalculable{
+import java.time.LocalDate;
+import java.util.Locale;
+
+public class Vacunacion extends Atencion implements ICalculable {
 
     private String tipoVacuna;
     private double dosisAplicada;
 
     public Vacunacion(String codigo, LocalDate fecha,
                       String veterinario, String observaciones,
-                      String estado, String tipoVacuna, double dosisAplicada) {
+                      String tipoVacuna, double dosisAplicada, Mascota mascota) {
 
-        super(codigo, fecha, veterinario, observaciones, estado);
+        super(codigo, fecha, veterinario, observaciones, mascota);
         setTipoVacuna(tipoVacuna);
         setDosisAplicada(dosisAplicada);
     }
@@ -25,13 +28,20 @@ public class Vacunacion extends Atencion implements ICalculable{
     }
 
     public void setTipoVacuna(String tipoVacuna) {
-        if(!"Triple felina".equals(tipoVacuna) &&
-           !"Antirrabica".equals(tipoVacuna) &&
-           !"Sextuple".equals(tipoVacuna)) {
+        if(tipoVacuna == null){
+            throw  new IllegalArgumentException("El tipo de vacuna no es valida");
+        }
+        String vacuna = tipoVacuna.trim().toUpperCase(Locale.ROOT);
+        if(vacuna.isBlank()){
+            throw new IllegalArgumentException("El tipo de vacuna no puede estar vacio");
+        }
+        if(!"TRIPLE FELINA".equals(vacuna) &&
+           !"ANTIRRABICA".equals(vacuna) &&
+           !"SEXTUPLE".equals(vacuna)) {
 
             throw new IllegalArgumentException("El tipo de vacuna no es valido");
         }
-        this.tipoVacuna = tipoVacuna;
+        this.tipoVacuna = vacuna;
     }
 
     public void setDosisAplicada(double dosisAplicada) {
@@ -43,18 +53,18 @@ public class Vacunacion extends Atencion implements ICalculable{
 
     }
 
-    //Aca se calculca el precio dependiendo del tipo de vacuna
+    //Aca se calcula el precio dependiendo del tipo de vacuna
     @Override
     public double calcularCosto() {
         double costo = 12000;
 
-        if("Triple felina".equals(tipoVacuna)){
+        if("TRIPLE FELINA".equals(tipoVacuna)){
             costo += 5000;
         }
-        else if ("Antirrabica".equals(tipoVacuna)) {
+        else if ("ANTIRRABICA".equals(tipoVacuna)) {
             costo += 3000;
         }
-        else if ("Sextuple".equals(tipoVacuna)) {
+        else if ("SEXTUPLE".equals(tipoVacuna)) {
             costo += 8000;
         }
 

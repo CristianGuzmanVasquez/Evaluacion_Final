@@ -1,18 +1,20 @@
 package com.example.clinicaveterinariahuellitas.model;
 
-import java.time.LocalDate;
+import com.example.clinicaveterinariahuellitas.interfaces.ICalculable;
 
-public class ConsultaMedica extends Atencion implements ICalculable{
+import java.time.LocalDate;
+import java.util.Locale;
+
+public class ConsultaMedica extends Atencion implements ICalculable {
 
     private String motivoConsulta;
     private String nivelUrgencia;
 
     public ConsultaMedica(String codigo, LocalDate fecha,
                           String veterinario, String observaciones,
-                          String estado, String motivoConsulta,
-                          String nivelUrgencia) {
+                          String motivoConsulta, String nivelUrgencia, Mascota mascota) {
 
-        super(codigo, fecha, veterinario, observaciones, estado);
+        super(codigo, fecha, veterinario, observaciones, mascota);
         setMotivoConsulta(motivoConsulta);
         setNivelUrgencia(nivelUrgencia);
 
@@ -35,14 +37,20 @@ public class ConsultaMedica extends Atencion implements ICalculable{
     }
 
     public void setNivelUrgencia(String nivelUrgencia) {
-
-        if(!"Bajo".equals(nivelUrgencia) &&
-           !"Medio".equals(nivelUrgencia) &&
-           !"Alto".equals(nivelUrgencia)) {
+        if(nivelUrgencia == null){
+            throw new IllegalArgumentException("El nivel de urgencia no es valido");
+        }
+        String urgencia = nivelUrgencia.trim().toUpperCase(Locale.ROOT);
+        if(urgencia.isBlank()){
+            throw new IllegalArgumentException("El nivel de urgencia no puede estar vacio");
+        }
+        if(!"BAJO".equals(urgencia) &&
+           !"MEDIO".equals(urgencia) &&
+           !"ALTO".equals(urgencia)) {
 
             throw new IllegalArgumentException("El nivel de urgencia no es valido");
         }
-        this.nivelUrgencia = nivelUrgencia;
+        this.nivelUrgencia = urgencia;
     }
 
     //Con esto se calcula el precio dependiendo del nivel de urgencia
@@ -50,12 +58,10 @@ public class ConsultaMedica extends Atencion implements ICalculable{
     public double calcularCosto() {
         double costo = 18000;
 
-        if("Alto".equals(nivelUrgencia)) {
+        if("ALTO".equals(nivelUrgencia)) {
             costo += 8000;
         }
         return costo;
     }
-
-
 
 }
