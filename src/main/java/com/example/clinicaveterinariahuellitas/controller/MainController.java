@@ -144,17 +144,6 @@ public class MainController {
             return;
         }
 
-
-
-
-
-
-
-
-
-
-
-
         GestorAlertas.mostrarInformacion(
                 "Registro de mascota",
                 "Los datos de la mascota son correctos"
