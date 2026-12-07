@@ -36,15 +36,10 @@ public class Mascota {
     }
 
     public void setEspecie(String especie) {
-        if(especie == null || especie.trim().isEmpty()){
+        if(especie == null || especie.trim().isEmpty()) {
             throw new IllegalArgumentException("La especie no puede estar vacia");
-        }else if (especie.equalsIgnoreCase("Perro")){
-            this.especie = "Perro";
-        }else if (especie.equalsIgnoreCase("Gato")){
-            this.especie = "Gato";
-        }else {
-            this.especie = "Otro";
         }
+        this.especie = especie.trim();
     }
 
     public String getRaza() {
