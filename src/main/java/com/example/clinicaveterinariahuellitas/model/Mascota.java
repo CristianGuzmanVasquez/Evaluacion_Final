@@ -1,6 +1,8 @@
 package com.example.clinicaveterinariahuellitas.model;
 
 public class Mascota {
+
+    private int id;
     private String nombre;
     private String especie;
     private String raza;
@@ -18,6 +20,14 @@ public class Mascota {
         setNombreDueno(nombreDueno);
         setTelefonoDueno(telefonoDueno);
 
+    }
+
+    public int getId() {
+        return  id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNombre() {

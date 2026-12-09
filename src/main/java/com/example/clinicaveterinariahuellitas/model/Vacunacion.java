@@ -28,10 +28,13 @@ public class Vacunacion extends Atencion implements ICalculable {
     }
 
     public void setTipoVacuna(String tipoVacuna) {
+
         if(tipoVacuna == null){
             throw  new IllegalArgumentException("El tipo de vacuna no es valida");
         }
+
         String vacuna = tipoVacuna.trim().toUpperCase(Locale.ROOT);
+
         if(vacuna.isBlank()){
             throw new IllegalArgumentException("El tipo de vacuna no puede estar vacio");
         }

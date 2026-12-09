@@ -12,12 +12,14 @@ public abstract class Atencion {
     private Mascota mascota;
 
     public Atencion(String codigo, LocalDate fecha, String veterinario,String observaciones, Mascota mascota){
+
         if (codigo == null || codigo.trim().isBlank()){
             throw new IllegalArgumentException("El codigo no puede estar vacio");
         }
         if(!codigo.matches("^ATN-[0-9]{4}$")){
             throw new IllegalArgumentException("El codigo es invalido");
         }
+
         this.codigo = codigo;
         setFecha(fecha);
         setVeterinario(veterinario);
@@ -32,9 +34,11 @@ public abstract class Atencion {
     }
 
     public void setFecha(LocalDate fecha) {
+
         if(fecha == null){
             throw new IllegalArgumentException("La fecha no puede estar vacia");
         }
+
         this.fecha = fecha;
     }
 
@@ -43,19 +47,24 @@ public abstract class Atencion {
     }
 
     public void setEstado(String estado) {
+
         if(estado == null){
             throw new IllegalArgumentException("El estado no es valido");
         }
+
         String estadoNormalizado = estado.trim().toUpperCase(Locale.ROOT);
+
         if(estadoNormalizado.isBlank()){
             throw  new IllegalArgumentException("El estado no puede estar vacio");
         }
+
         if(!"REGISTRADA".equals(estadoNormalizado) &&
            !"EN ATENCION".equals(estadoNormalizado) &&
            !"FINALIZADA".equals(estadoNormalizado) &&
            !"CANCELADA".equals(estadoNormalizado)){
             throw new IllegalArgumentException("El estado no es valido");
         }
+
         this.estado = estadoNormalizado;
     }
 
@@ -64,9 +73,11 @@ public abstract class Atencion {
     }
 
     public void setObservaciones(String observaciones) {
+
         if(observaciones == null || observaciones.trim().isBlank()){
             throw new IllegalArgumentException("Las observaciones son obligatorias");
         }
+
         this.observaciones = observaciones;
     }
 
@@ -75,16 +86,20 @@ public abstract class Atencion {
     }
 
     public void setVeterinario(String veterinario) {
+
         if(veterinario == null || veterinario.trim().isBlank()){
             throw new IllegalArgumentException("El nombre del veterinario es obligatorio");
         }
+
         this.veterinario = veterinario;
     }
 
     public void setMascota(Mascota mascota){
+
         if(mascota == null){
             throw new IllegalArgumentException("La mascota no puede estar vacia");
         }
+
         this.mascota = mascota;
     }
 

@@ -29,6 +29,7 @@ public class ConsultaMedica extends Atencion implements ICalculable {
     }
 
     public void setMotivoConsulta(String motivoConsulta) {
+
         if (motivoConsulta == null || motivoConsulta.isBlank()) {
             throw new IllegalArgumentException("El motivo de la consulta es obligatorio");
         }
@@ -37,10 +38,12 @@ public class ConsultaMedica extends Atencion implements ICalculable {
     }
 
     public void setNivelUrgencia(String nivelUrgencia) {
+
         if(nivelUrgencia == null){
             throw new IllegalArgumentException("El nivel de urgencia no es valido");
         }
         String urgencia = nivelUrgencia.trim().toUpperCase(Locale.ROOT);
+
         if(urgencia.isBlank()){
             throw new IllegalArgumentException("El nivel de urgencia no puede estar vacio");
         }

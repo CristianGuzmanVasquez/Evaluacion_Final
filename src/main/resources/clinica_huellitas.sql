@@ -13,6 +13,7 @@ USE clinica_huellitas;
 
     CREATE TABLE atencion (
         codigo              VARCHAR(8) PRIMARY KEY,
+        tipo_atencion       INT NOT NULL,
         fecha               DATE NOT NULL,
         veterinario         VARCHAR(100) NOT NULL,
         observaciones       TEXT,

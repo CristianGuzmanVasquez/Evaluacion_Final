@@ -11,8 +11,8 @@ public class Peluqueria extends Atencion implements ICalculable {
 
     public Peluqueria(String tamano, String estadoPelaje, String codigo, LocalDate fecha,
                      String veterinario, String observaciones, Mascota mascota){
-        super(codigo,fecha,veterinario,observaciones,mascota);
 
+        super(codigo,fecha,veterinario,observaciones,mascota);
         setTamano(tamano);
         setEstadoPelaje(estadoPelaje);
     }
@@ -22,10 +22,13 @@ public class Peluqueria extends Atencion implements ICalculable {
     }
 
     public void setTamano(String tamano) {
+
         if(tamano == null){
             throw  new IllegalArgumentException("El tamaño no es valido");
         }
+
         String porte = tamano.trim().toUpperCase(Locale.ROOT);
+
         if(porte.isBlank()){
             throw  new IllegalArgumentException("El tamaño no puede estar vacio");
         }
@@ -47,12 +50,14 @@ public class Peluqueria extends Atencion implements ICalculable {
             throw  new IllegalArgumentException("El estado del pelaje no es valido");
         }
         String pelaje = estadoPelaje.trim().toUpperCase(Locale.ROOT);
+
         if(pelaje.isBlank()){
             throw  new IllegalArgumentException("El estado del pelaje no puede estar vacio");
         }
         if(!"NORMAL".equals(pelaje) &&
                 !"ENREDADO".equals(pelaje) &&
                 !"MUY ENREDADO".equals(pelaje)){
+
             throw new IllegalArgumentException("El estado del pelaje no es valido");
         }
         this.estadoPelaje = pelaje;
