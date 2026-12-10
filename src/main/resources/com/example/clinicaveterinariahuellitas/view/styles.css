@@ -131,3 +131,12 @@
     -fx-text-fill: #194D40;
 }
 
+.text-area{
+    -fx-text-fill:#194D40;
+    -fx-control-inner-background: white;
+    -fx-background-insets: 0;
+}
+
+.text-area .content{
+    -fx-background-color: white;
+}

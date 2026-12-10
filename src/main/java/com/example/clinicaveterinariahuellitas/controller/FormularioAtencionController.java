@@ -189,6 +189,22 @@ public class FormularioAtencionController {
             GestorAlertas.mostrarAdvertencia("Datos incompletos", "Complete todos los campos generales.");
             return;
         }
+        if(atencionAEditar != null){
+            String estadoAnterior = atencionAEditar.getEstado();
+            boolean cambioValido =(estadoAnterior.equalsIgnoreCase("REGISTRADA")
+                    && (estado.equalsIgnoreCase("En ATENCION")
+                    || estado.equalsIgnoreCase("CANCELADA")))
+                    ||(estadoAnterior.equalsIgnoreCase("EN ATENCION")
+                    && (estado.equalsIgnoreCase("FINALIZADA")
+                    ||estado.equalsIgnoreCase("CANCELADA")))||
+                    estadoAnterior.equalsIgnoreCase(estado);
+            if(!cambioValido){
+                GestorAlertas.mostrarAdvertencia("Cambio de estado no permitido",
+                        "Solo se permite avanzar al siguiente estado o cancelar la atencion.");
+                return;
+            }
+
+        }
         if (!codigo.matches("^ATN-[0-9]{4}$")){
             GestorAlertas.mostrarAdvertencia("Codigo invalido", "El código debe tener el formato ATN-0000.");
             return;
@@ -208,7 +224,7 @@ public class FormularioAtencionController {
         try {
             if (atencionAEditar == null){
                 atencionService.registrarAtencion(atencion);
-                GestorAlertas.mostrarInformacion("Exito", "Atención registrada corectamente.");
+                GestorAlertas.mostrarInformacion("Exito", "Atención registrada correctamente.");
             }else {
                 atencionService.editarAtencion(atencion);
                 GestorAlertas.mostrarInformacion("Exito", "Atención actualizada correctamente.");

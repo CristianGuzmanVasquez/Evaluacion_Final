@@ -53,10 +53,9 @@ public class AtencionService {
 
         //todas las atenciones nuevas inician como registrada
         nueva.setEstado("REGISTRADA");
-        validarLimites(nueva, null);
-        // si la mascota es nueva la id se guarda como 0 primero en MySQL
         Mascota mascota = nueva.getMascota();
-        if (mascota.getId() == 0){
+        validarLimites(nueva,null);
+        if(mascota.getId()== 0){
             mascotaDAO.insertar(mascota);
         }
         //calcula el precio normar y lo guarda
@@ -115,23 +114,25 @@ public class AtencionService {
     //10% de descuento si la mascota tiene 3 o mas atenciones
     private void actualizarDescuentoMascota(int idMascota){
         List<Atencion> deEstaMascota = new ArrayList<>();
-        for (Atencion a : atencionDAO.obtenerTodos()){
-            if (a.getMascota().getId() == idMascota){
+        for(Atencion a : atencionDAO.obtenerTodos()){
+            if(a.getMascota().getId() == idMascota && esActiva(a)){
                 deEstaMascota.add(a);
             }
         }
         boolean tieneDescuento = deEstaMascota.size() >= 3;
-        for (Atencion a : deEstaMascota){
-            double costoBase = ((ICalculable) a).calcularCosto();
-            double costoFinal;
-            if (tieneDescuento){
-                costoFinal = costoBase * 0.90;
-            }else {
-                costoFinal = costoBase;
+        for(Atencion a : atencionDAO.obtenerTodos()){
+            if(a.getMascota().getId() == idMascota){
+                double costoBase = ((ICalculable) a).calcularCosto();
+                double costoFinal = costoBase;
+
+                if(tieneDescuento && esActiva(a)){
+                    costoFinal = costoBase * 0.90;
+                }
+                a.setCostoFinal(costoFinal);
+                atencionDAO.actualizar(a);
             }
-            a.setCostoFinal(costoFinal);
-            atencionDAO.actualizar(a);
         }
+
     }
     // Valida los limites
     private void validarLimites(Atencion atencion, String codigoExcluir){
@@ -177,8 +178,10 @@ public class AtencionService {
     }
 
     private boolean esActiva(Atencion atencion){
-        return !atencion.getEstado().equalsIgnoreCase("FINALIZADA")
-            && !atencion.getEstado().equalsIgnoreCase("CANCELADA");
+        String estado = atencion.getEstado();
+        return  estado != null
+            &&!estado.equalsIgnoreCase("FINALIZADA")
+            && !estado.equalsIgnoreCase("CANCELADA");
     }
 
 

@@ -48,7 +48,7 @@ public class Vacunacion extends Atencion implements ICalculable {
     }
 
     public void setDosisAplicada(double dosisAplicada) {
-        if(dosisAplicada < 0.1 || dosisAplicada > 5) {
+        if(!Double.isFinite(dosisAplicada) || dosisAplicada < 0.1 || dosisAplicada > 5) {
             throw new IllegalArgumentException("Error La dosis debe ser entre 0.1 y 5ml");
         }
 

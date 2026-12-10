@@ -2,7 +2,6 @@ package com.example.clinicaveterinariahuellitas.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLDataException;
 import java.sql.SQLException;
 
 public class ConexionBD {
