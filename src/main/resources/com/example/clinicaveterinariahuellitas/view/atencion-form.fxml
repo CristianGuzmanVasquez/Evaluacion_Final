@@ -1,132 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<?import javafx.scene.text.Text?>
-<?import javafx.scene.shape.Box?>
-<?import org.controlsfx.control.WorldMapView?>
-<ScrollPane fitToWidth="true" prefHeight="620.0" prefWidth="520.0" styleClass="root-pane"
-            xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.clinicaveterinariahuellitas.controller.FormularioAtencionController">
+<ScrollPane fitToWidth="true" prefHeight="620.0" prefWidth="520.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.clinicaveterinariahuellitas.controller.FormularioAtencionController">
     <content>
         <VBox spacing="12.0" styleClass="form-container">
             <padding>
-                <Insets bottom="20.0" left="25.0" right="25.0" top="20.0"/>
+                <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
             </padding>
 
-            <Label fx:id="tituloFormLabel" styleClass="titulo-principal" text="Registrar Atención Veterinaria"/>
-            <Label styleClass="seccion-titulo" text="1. Datos Generales"/>
+            <Label fx:id="tituloFormLabel" styleClass="titulo-principal" text="Registrar Atención Veterinaria" />
+            <Label styleClass="seccion-titulo" text="1. Datos Generales" />
 
             <HBox spacing="10.0">
                 <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                    <Label styleClass="label-campo" text="Codigo (ATN-0000):"/>
-                    <TextField fx:id="codigoField" promptText="Ej: ATN-0001"/>
+                    <Label styleClass="label-campo" text="Codigo (ATN-0000):" />
+                    <TextField fx:id="codigoField" promptText="Ej: ATN-0001" />
                 </VBox>
 
                 <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                    <Label styleClass="label-campo" text="Fecha:"/>
-                    <DatePicker fx:id="fechaPicker" maxWidth="-Infinity"/>
+                    <Label styleClass="label-campo" text="Fecha:" />
+                    <DatePicker fx:id="fechaPicker" maxWidth="-Infinity" />
                 </VBox>
             </HBox>
 
             <HBox spacing="10.0">
                 <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                    <Label styleClass="label-campo" text="Tipo de Atención:"/>
-                    <ComboBox fx:id="tipoCombo" maxWidth="-Infinity" onAction="#onTipoChanged"
-                              promptText="Seleccione tipo.."/>
+                    <Label styleClass="label-campo" text="Tipo de Atención:" />
+                    <ComboBox fx:id="tipoCombo" maxWidth="-Infinity" onAction="#onTipoChanged" promptText="Seleccione tipo.." />
                 </VBox>
                 <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                    <Label styleClass="label-campo" text="Estado:"/>
-                    <ComboBox fx:id="estadoCombo" maxWidth="-Infinity"/>
+                    <Label styleClass="label-campo" text="Estado:" />
+                    <ComboBox fx:id="estadoCombo" maxWidth="-Infinity" />
                 </VBox>
             </HBox>
 
             <VBox spacing="4.0">
-                <Label styleClass="label-campo" text="Veterinario Responsable:"/>
-                <TextField fx:id="veterinarioField" promptText="Nombre del veterinario"/>
+                <Label styleClass="label-campo" text="Veterinario Responsable:" />
+                <TextField fx:id="veterinarioField" promptText="Nombre del veterinario" />
             </VBox>
 
             <VBox spacing="4.0">
-                <Label styleClass="label-campo" text="Observaciones:"/>
-                <TextArea fx:id="observacionesArea" prefRowCount="2" promptText="Ingrerse observaciones.."/>
+                <Label styleClass="label-campo" text="Observaciones:" />
+                <TextArea fx:id="observacionesArea" prefRowCount="2" promptText="Ingrerse observaciones.." />
             </VBox>
 
             <VBox fx:id="boxConsulta" managed="false" spacing="8.0" styleClass="sub-panel" visible="false">
-                <Label styleClass="seccion-titulo" text="2. Datos de Consulta Medica"/>
-                <Label styleClass="label-campo" text="Motivo de consulta:"/>
-                <TextField fx:id="motivoField" promptText="Ej: Control general, decaimiento.."/>
-                <Label styleClass="label-campo" text="Nivel de urgencia:"/>
-                <ComboBox fx:id="urgenciaCombo" maxWidth="-Infinity" promptText="Seleccione urgencia.."/>
+                <Label styleClass="seccion-titulo" text="2. Datos de Consulta Medica" />
+                <Label styleClass="label-campo" text="Motivo de consulta:" />
+                <TextField fx:id="motivoField" promptText="Ej: Control general, decaimiento.." />
+                <Label styleClass="label-campo" text="Nivel de urgencia:" />
+                <ComboBox fx:id="urgenciaCombo" maxWidth="-Infinity" promptText="Seleccione urgencia.." />
             </VBox>
 
             <VBox fx:id="boxVacunacion" managed="false" spacing="8.0" styleClass="sub-panel" visible="false">
-                <Label styleClass="seccion-titulo" text="2. Datos de Vacunación"/>
-                <Label styleClass="label-campo" text="Tipo de vacuna:"/>
-                <ComboBox fx:id="vacunaCombo" maxWidth="-Infinity" promptText="Seleccione vacuna.."/>
-                <Label styleClass="label-campo" text="Dosis aplicada (0.1 a 5ml):"/>
-                <TextField fx:id="dosisField" promptText="Ej: 1.5"/>
+                <Label styleClass="seccion-titulo" text="2. Datos de Vacunación" />
+                <Label styleClass="label-campo" text="Tipo de vacuna:" />
+                <ComboBox fx:id="vacunaCombo" maxWidth="-Infinity" promptText="Seleccione vacuna.." />
+                <Label styleClass="label-campo" text="Dosis aplicada (0.1 a 5ml):" />
+                <TextField fx:id="dosisField" promptText="Ej: 1.5" />
             </VBox>
 
             <VBox fx:id="boxPeluqueria" managed="false" spacing="8.0" styleClass="sub-panel" visible="false">
-                <Label styleClass="seccion-titulo" text="2. Datos de peluquería"/>
-                <Label styleClass="label-campo" text="Tamaño de la mascota:"/>
-                <ComboBox fx:id="tamanoCombo" maxWidth="-Infinity" promptText="Seleccione tamaño.."/>
-                <Label styleClass="label-campo" text="Estado del pelaje:"/>
-                <ComboBox fx:id="pelajeCombo" maxWidth="-Infinity" promptText="Seleccione estado del pelaje.."/>
+                <Label styleClass="seccion-titulo" text="2. Datos de peluquería" />
+                <Label styleClass="label-campo" text="Tamaño de la mascota:" />
+                <ComboBox fx:id="tamanoCombo" maxWidth="-Infinity" promptText="Seleccione tamaño.." />
+                <Label styleClass="label-campo" text="Estado del pelaje:" />
+                <ComboBox fx:id="pelajeCombo" maxWidth="-Infinity" promptText="Seleccione estado del pelaje.." />
             </VBox>
 
-            <Label styleClass="seccion-titulo" text="3. Mascota Asociada"/>
-            <CheckBox fx:id="chkNuevaMascota" onAction="#onToggleNuevaMascota" text="Registrar una nueva mascota"/>
+            <Label styleClass="seccion-titulo" text="3. Mascota Asociada" />
+            <CheckBox fx:id="chkNuevaMascota" onAction="#onToggleNuevaMascota" text="Registrar una nueva mascota" />
 
             <VBox fx:id="boxMascotaExistente" spacing="4.0">
-                <Label styleClass="label-campo" text="Seleccione mascota registrada:"/>
-                <ComboBox fx:id="mascotaCombo" maxWidth="-Infinity" promptText="Seleccione una mascota.."/>
+                <Label styleClass="label-campo" text="Seleccione mascota registrada:" />
+                <ComboBox fx:id="mascotaCombo" maxWidth="-Infinity" promptText="Seleccione una mascota.." />
             </VBox>
 
             <VBox fx:id="boxMascotaNueva" managed="false" spacing="8.0" styleClass="sub-panel" visible="false">
-                <Label styleClass="label-campo" text="Nombre de la mascota:"/>
-                <TextField fx:id="nombreMascotaField"/>
+                <Label styleClass="label-campo" text="Nombre de la mascota:" />
+                <TextField fx:id="nombreMascotaField" />
 
                 <HBox spacing="10.0">
                     <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                        <Label styleClass="label-campo" text="Especie:"/>
-                        <ComboBox fx:id="especieCombo" maxWidth="-Infinity" onAction="#onEspecieChanged"/>
+                        <Label styleClass="label-campo" text="Especie:" />
+                        <ComboBox fx:id="especieCombo" maxWidth="-Infinity" onAction="#onEspecieChanged" />
                     </VBox>
                     <VBox fx:id="boxOtraEspecie" managed="false" spacing="4.0" visible="false" HBox.hgrow="ALWAYS">
-                        <Label styleClass="label-campo" text="Especificar especie:"/>
-                        <TextField fx:id="otraEspecieField"/>
+                        <Label styleClass="label-campo" text="Especificar especie:" />
+                        <TextField fx:id="otraEspecieField" />
                     </VBox>
                 </HBox>
 
                 <HBox spacing="10.0">
                     <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                        <Label styleClass="label-campo" text="Raza:"/>
-                        <TextField fx:id="razaField"/>
+                        <Label styleClass="label-campo" text="Raza:" />
+                        <TextField fx:id="razaField" />
                     </VBox>
 
-                    <VBox spacing="4.0" prefWidth="110.0">
-                        <Label styleClass="label-campo" text="Edad (0-30):"/>
-                        <TextField fx:id="edadField"/>
+                    <VBox prefWidth="110.0" spacing="4.0">
+                        <Label styleClass="label-campo" text="Edad (0-30):" />
+                        <TextField fx:id="edadField" />
                     </VBox>
                 </HBox>
 
-                <Label styleClass="label-campo" text="Nombre del dueño:"/>
-                <TextField fx:id="nombreDuenoField"/>
-                <Label styleClass="label-campo" text="Telélefon del dueño (9 dígitos):"/>
-                <TextField fx:id="telefonoDuenoField" promptText="Ej: 912345678"/>
+                <Label styleClass="label-campo" text="Nombre del dueño:" />
+                <TextField fx:id="nombreDuenoField" />
+                <Label styleClass="label-campo" text="Telélefon del dueño (9 dígitos):" />
+                <TextField fx:id="telefonoDuenoField" promptText="Ej: 912345678" />
             </VBox>
 
             <HBox alignment="CENTER_RIGHT" spacing="12.0">
                 <padding>
-                    <Insets top="10.0"/>
+                    <Insets top="10.0" />
                 </padding>
-                <Button onAction="#onCancelar" styleClass="btn-secundario" text="Cancelar"/>
-                <Button onAction="#onGuardar" styleClass="btn-primario" text="Guardar Atención"/>
+                <Button onAction="#onCancelar" styleClass="btn-secundario" text="Cancelar" />
+                <Button onAction="#onGuardar" styleClass="btn-primario" text="Guardar Atención" />
             </HBox>
         </VBox>
     </content>
 </ScrollPane>
-
-

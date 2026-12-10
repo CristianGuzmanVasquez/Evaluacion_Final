@@ -122,6 +122,8 @@ public class MainController {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/atencion-form.fxml"));
             Scene scene = new Scene(loader.load());
 
+            scene.getStylesheets().add(App.class.getResource("view/styles.css").toExternalForm());
+
             FormularioAtencionController controller = loader.getController();
             controller.inicializarDatos(atencionService, atencion);
 

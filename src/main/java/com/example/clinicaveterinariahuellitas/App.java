@@ -12,6 +12,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("view/hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
+        scene.getStylesheets().add(App.class.getResource("view/styles.css").toExternalForm());
         stage.setTitle("Clínica Veterinaria Huellitas");
         stage.setScene(scene);
         stage.setResizable(true);
