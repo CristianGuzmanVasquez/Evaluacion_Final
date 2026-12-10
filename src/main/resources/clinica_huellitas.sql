@@ -1,5 +1,6 @@
-DROP TABLE mascota CASCADE CONSTRAINTS;
-DROP TABLE atencion CASCADE CONSTRAINT;
+DROP TABLE IF EXISTS atencion;
+DROP TABLE IF EXISTS mascota;
+
 
 CREATE DATABASE IF NOT EXISTS  clinica_huellitas;
 USE clinica_huellitas;
