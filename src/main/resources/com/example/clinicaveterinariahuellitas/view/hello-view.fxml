@@ -1,46 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.BarChart?>
-<VBox spacing="15.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17.0.12"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.clinicaveterinariahuellitas.controller.MainController">
+<VBox spacing="15.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.clinicaveterinariahuellitas.controller.MainController">
    <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
 
    <VBox spacing="4.0" styleClass="header-box">
-      <Label styleClass="titulo-principal" text="Clínica Veterinaria Huellitas"/>
-      <Label styleClass="subtitulo" text="Panel de Gestión de Atenciones Veterinarias"/>
+      <Label styleClass="titulo-principal" text="Clínica Veterinaria Huellitas" />
+      <Label styleClass="subtitulo" text="Panel de Gestión de Atenciones Veterinarias" />
    </VBox>
 
    <HBox alignment="CENTER_LEFT" spacing="10.0">
-      <Label styleClass="label-campo" text="Buscar:"/>
-      <TextField fx:id="buscadorField" onKeyReleased="#onBuscar" prefWidth="350.0"
-                 promptText="Buscar por código o nombre de la mascota"/>
+      <Label styleClass="label-campo" text="Buscar:" />
+      <TextField fx:id="buscadorField" onKeyReleased="#onBuscar" prefWidth="350.0" promptText="Buscar por código o nombre de la mascota" />
 
    </HBox>
 
    <TableView fx:id="tablaAtenciones" VBox.vgrow="ALWAYS">
       <columns>
-         <TableColumn fx:id="colCodigo" prefWidth="110.0" text="Código"/>
-         <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo de Atención"/>
-         <TableColumn fx:id="colMascota" prefWidth="160.0" text="Mascota"/>
-         <TableColumn fx:id="colEstado" prefWidth="130.0" text="Estado"/>
-         <TableColumn fx:id="colCosto" prefWidth="180.0" text="Costo Total"/>
+         <TableColumn fx:id="colCodigo" prefWidth="110.0" text="Código" />
+         <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo de Atención" />
+         <TableColumn fx:id="colMascota" prefWidth="160.0" text="Mascota" />
+         <TableColumn fx:id="colEstado" prefWidth="130.0" text="Estado" />
+         <TableColumn fx:id="colCosto" prefWidth="180.0" text="Costo Total" />
       </columns>
       <columnResizePolicy>
-         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
       </columnResizePolicy>
    </TableView>
 
    <HBox alignment="CENTER_RIGHT" spacing="12.0">
-      <Button fx:id="btnRegistrar" onAction="#onRegistrarAtencion" styleClass="btn-primario" text="+ Registrar Atención"/>
-      <Button fx:id="btnEditar" onAction="#onEditarAtencion" styleClass="btn-secundario" text="Editar Seleccion"/>
-      <Button fx:id="btnEliminar" onAction="#onEliminarAtencion" styleClass="btn-peligro" text="Eliminar Seleccion"/>
+      <Button fx:id="btnRegistrar" onAction="#onRegistrarAtencion" styleClass="btn-primario" text="+ Registrar Atención" />
+      <Button fx:id="btnEditar" onAction="#onEditarAtencion" styleClass="btn-secundario" text="Editar Seleccion" />
+      <Button fx:id="btnEliminar" onAction="#onEliminarAtencion" styleClass="btn-peligro" text="Eliminar Seleccion" />
    </HBox>
 </VBox>
