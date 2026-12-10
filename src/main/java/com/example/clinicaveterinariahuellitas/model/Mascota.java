@@ -93,4 +93,9 @@ public class Mascota {
         }
         this.telefonoDueno = telefonoDueno;
     }
+
+    @Override
+    public String toString(){
+        return nombre + "(" + especie + "- Dueño: " + nombreDueno +")";
+    }
 }
