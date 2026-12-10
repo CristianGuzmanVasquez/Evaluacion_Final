@@ -26,4 +26,14 @@ public class GestorAlertas {
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
+
+    public static boolean mostrarConfirmcion(String titulo, String mensaje){
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        return alerta.showAndWait()
+                .filter(respuesta -> respuesta == javafx.scene.control.ButtonType.OK)
+                .isPresent();
+    }
 }

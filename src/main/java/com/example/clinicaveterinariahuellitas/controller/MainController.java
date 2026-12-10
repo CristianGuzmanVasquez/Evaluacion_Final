@@ -1,152 +1,138 @@
 package com.example.clinicaveterinariahuellitas.controller;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import com.example.clinicaveterinariahuellitas.validacion.MascotaValidacion;
+import com.example.clinicaveterinariahuellitas.App;
 import com.example.clinicaveterinariahuellitas.alerta.GestorAlertas;
+import com.example.clinicaveterinariahuellitas.model.Atencion;
+import com.example.clinicaveterinariahuellitas.model.ConsultaMedica;
+import com.example.clinicaveterinariahuellitas.model.Peluqueria;
+import com.example.clinicaveterinariahuellitas.model.Vacunacion;
+import com.example.clinicaveterinariahuellitas.service.AtencionService;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import java.util.List;
 
 public class MainController {
+
     @FXML
-    private ComboBox<String> especieCombo;
+    private TextField buscadorField;
     @FXML
-    private Label otraEspecieLabel;
+    private TableView<Atencion> tablaAtenciones;
     @FXML
-    private TextField otraEspecieField;
+    private TableColumn<Atencion, String> colCodigo;
     @FXML
-    private TextField nombreMascotaField;
+    private TableColumn<Atencion, String> colTipo;
     @FXML
-    private TextField razaField;
+    private TableColumn<Atencion, String> colMascota;
     @FXML
-    private TextField edadField;
+    private TableColumn<Atencion, String> colEstado;
     @FXML
-    private TextField nombreDuenoField;
-    @FXML
-    private TextField telefonoDuenoField;
+    private TableColumn<Atencion, String> colCosto;
+
+    private final AtencionService atencionService = new AtencionService();
 
     @FXML
     public void initialize(){
+        configurarTabla();
+        cargarTabla();
 
-        especieCombo.getItems().addAll(
-                "Perro",
-                "Gato",
-                "Otro"
-        );
-        otraEspecieLabel.setVisible(false);
-        otraEspecieLabel.setManaged(false);
+    }
 
-        otraEspecieField.setVisible(false);
-        otraEspecieField.setManaged(false);
+    private void configurarTabla(){
+        colCodigo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getCodigo()));
+        colTipo.setCellValueFactory(dato -> new SimpleStringProperty(obtenerTipo(dato.getValue())));
+        colMascota.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getMascota().getNombre()));
+        colEstado.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getEstado()));
+        colCosto.setCellValueFactory(dato -> new SimpleStringProperty("$" + (int) dato.getValue().getCostoFinal()));
+    }
+
+    private String obtenerTipo(Atencion atencion){
+        if(atencion instanceof ConsultaMedica){
+            return "Consulta medica";
+        } else if (atencion instanceof Vacunacion){
+            return "Vacunación";
+        }else if (atencion instanceof Peluqueria){
+            return "Peluquería";
+        }
+        return "Otro";
+    }
+
+    private void cargarTabla(){
+        try {
+            List<Atencion> lista = atencionService.listarAtenciones();
+            tablaAtenciones.setItems(FXCollections.observableArrayList(lista));
+        }catch (Exception e){
+            GestorAlertas.mostrarError("Error", "No fue posible cargar las atenciones: " + e.getMessage());
+        }
     }
 
     @FXML
-    private void onEspecieChanged(){
-        boolean esOtro = "Otro".equals(especieCombo.getValue());
-
-            otraEspecieField.setVisible(esOtro);
-            otraEspecieField.setManaged(esOtro);
-
-            otraEspecieLabel.setVisible(esOtro);
-            otraEspecieLabel.setManaged(esOtro);
-
-            if (!esOtro){
-                otraEspecieField.clear();
-            }
+    private void onBuscar(){
+        String filtro = buscadorField.getText();
+        List<Atencion> filtradas = atencionService.buscarAtenciones(filtro);
+        tablaAtenciones.setItems(FXCollections.observableArrayList(filtradas));
     }
 
     @FXML
-    private void onRegistrarMascota() {
-        String nombre = nombreMascotaField.getText().trim();
-        String especie = especieCombo.getValue();
-        String raza = razaField.getText().trim();
-        String edad = edadField.getText().trim();
-        String nombreDueno = nombreDuenoField.getText().trim();
-        String telefono = telefonoDuenoField.getText().trim();
+    private void onRegistrarAtencion(){
+        abrirFormulario(null);
+    }
 
-        if (nombre.isEmpty() ||
-                especie == null ||
-                raza.isEmpty() ||
-                edad.isEmpty() ||
-                nombreDueno.isEmpty() ||
-                telefono.isEmpty()) {
-
-            GestorAlertas.mostrarAdvertencia(
-                    "Datos incompletos",
-                    "por favor, complete todos los campos"
-            );
+    @FXML
+    private void onEditarAtencion(){
+        Atencion seleccionada = tablaAtenciones.getSelectionModel().getSelectedItem();
+        if(seleccionada == null){
+            GestorAlertas.mostrarAdvertencia("Aviso", "Seleccione una opcion de la tabla para editar.");
             return;
         }
+        abrirFormulario(seleccionada);
+    }
 
-        String errorNombre = MascotaValidacion.validarNombreMascota(nombre);
-        if (errorNombre != null){
-            GestorAlertas.mostrarAdvertencia(
-                    "Nombre incorrecto",
-                    errorNombre
-            );
+    @FXML
+    private void onEliminarAtencion(){
+        Atencion seleccionada = tablaAtenciones.getSelectionModel().getSelectedItem();
+        if(seleccionada == null){
+            GestorAlertas.mostrarAdvertencia("Aviso", "Selecione una atencion de la tabla para eliminar");
             return;
         }
-
-        String errorDueno = MascotaValidacion.validarNombreDueno(nombreDueno);
-        if (errorDueno != null){
-            GestorAlertas.mostrarAdvertencia(
-                    "Nombre del dueño incorrecto",
-                    errorDueno
-            );
-            return;
-        }
-
-        String errorRaza = MascotaValidacion.validarRaza(raza);
-        if(errorRaza!=null){
-            GestorAlertas.mostrarAdvertencia(
-                    "Raza incorrecta",
-                    errorRaza
-            );
-            return;
-        }
-
-        if ("Otro".equals(especie) && otraEspecieField.getText().trim().isEmpty()) {
-
-            GestorAlertas.mostrarAdvertencia(
-                    "Especie no especificada",
-                    "Escriba la especie de la mascota"
-            );
-            return;
-        }
-        if("Otro".equals(especie)){
-            String otraEspecie = otraEspecieField.getText().trim();
-            String errorEspecie = MascotaValidacion.validarOtraEspecie(otraEspecie);
-            if(errorEspecie != null){
-                GestorAlertas.mostrarAdvertencia(
-                        "Especie incorrecta",
-                        errorEspecie
-                );
-                return;
+        boolean confirmar = GestorAlertas.mostrarConfirmcion(
+                "Confirmar eliminacion",
+                "¿Desea eliminar la atencion " + seleccionada.getCodigo() + "?"
+        );
+        if(confirmar){
+            try {
+                atencionService.eliminarAtencion(seleccionada.getCodigo());
+                cargarTabla();
+                GestorAlertas.mostrarInformacion("Exito", "Antencion eliminada correctamente");
+            }catch (Exception e){
+                GestorAlertas.mostrarError("Error","No se pudo eliminar: " + e.getMessage());
             }
         }
+    }
 
+    private void abrirFormulario(Atencion atencion){
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("view/atencion-form.fxml"));
+            Scene scene = new Scene(loader.load());
 
-        String errorEdad = MascotaValidacion.validarEdad(edad);
-        if (errorEdad != null) {
-            GestorAlertas.mostrarAdvertencia(
-                    "Edad incorrecta",
-                    errorEdad
-            );
-            return;
+            FormularioAtencionController controller = loader.getController();
+            controller.inicializarDatos(atencionService, atencion);
+
+            Stage ventana = new Stage();
+            ventana.setTitle(atencion == null ? "Registrar Atencion" : "Editar Atencion");
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setScene(scene);
+            ventana.showAndWait();
+            cargarTabla();
+        }catch (Exception e){
+            GestorAlertas.mostrarError("Error", "No se pudo abrir el formulario: " + e.getMessage());
         }
-
-        String errorTelefono = MascotaValidacion.validarTelefono(telefono);
-        if(errorTelefono != null){
-            GestorAlertas.mostrarAdvertencia(
-                    "Teléfono incorrecto",
-                    errorTelefono
-            );
-            return;
-        }
-
-        GestorAlertas.mostrarInformacion(
-                "Registro de mascota",
-                "Los datos de la mascota son correctos"
-        );
     }
 }

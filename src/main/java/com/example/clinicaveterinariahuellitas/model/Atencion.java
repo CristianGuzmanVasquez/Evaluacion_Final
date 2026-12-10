@@ -2,6 +2,7 @@ package com.example.clinicaveterinariahuellitas.model;
 
 import java.time.LocalDate;
 import java.util.Locale;
+import com.example.clinicaveterinariahuellitas.interfaces.ICalculable;
 
 public abstract class Atencion {
     private final String codigo;
@@ -10,6 +11,7 @@ public abstract class Atencion {
     private String observaciones;
     private String estado;
     private Mascota mascota;
+    private double costoFinal;
 
     public Atencion(String codigo, LocalDate fecha, String veterinario,String observaciones, Mascota mascota){
 
@@ -78,7 +80,7 @@ public abstract class Atencion {
             throw new IllegalArgumentException("Las observaciones son obligatorias");
         }
 
-        this.observaciones = observaciones;
+        this.observaciones = observaciones.trim();
     }
 
     public String getVeterinario() {
@@ -109,5 +111,16 @@ public abstract class Atencion {
 
     public String getCodigo() {
         return codigo;
+    }
+
+    public double getCostoFinal(){
+        if(costoFinal <= 0 && this instanceof ICalculable calculable){
+            return calculable.calcularCosto();
+        }
+        return costoFinal;
+    }
+
+    public void setCostoFinal (double costoFinal){
+        this.costoFinal = costoFinal;
     }
 }

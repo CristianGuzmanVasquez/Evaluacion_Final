@@ -78,6 +78,7 @@ public class AtencionDAOMySQL implements AtencionDAO{
                     throw new SQLException("Tipo de atencion no valida");
                 }
                 atencion.setEstado(rs.getString("estado"));
+                atencion.setCostoFinal(rs.getDouble("costo_calculado"));
                 atenciones.add(atencion);
 
             }
@@ -167,7 +168,7 @@ public class AtencionDAOMySQL implements AtencionDAO{
         ps.setString(4, atencion.getVeterinario());
         ps.setString(5, atencion.getObservaciones());
         ps.setString(6, atencion.getEstado());
-        ps.setDouble(7, ((ICalculable) atencion).calcularCosto());
+        ps.setDouble(7, atencion.getCostoFinal());
         ps.setInt(8, atencion.getMascota().getId());
 
         if (atencion instanceof ConsultaMedica consulta) {

@@ -1,10 +1,13 @@
+DROP TABLE mascota CASCADE CONSTRAINTS;
+DROP TABLE atencion CASCADE CONSTRAINT;
+
 CREATE DATABASE IF NOT EXISTS  clinica_huellitas;
 USE clinica_huellitas;
 
     CREATE TABLE mascota (
         id INT AUTO_INCREMENT PRIMARY KEY,
         nombre          VARCHAR(50) NOT NULL,
-        especie         ENUM('Perro', 'Gato', 'Otro') NOT NULL,
+        especie         VARCHAR(50) NOT NULL,
         raza            VARCHAR(50) NOT NULL,
         edad            INT NOT NULL CHECK (edad BETWEEN 0 AND 30),
         nombre_dueno    VARCHAR(100) NOT NULL,
@@ -16,7 +19,7 @@ USE clinica_huellitas;
         tipo_atencion       INT NOT NULL,
         fecha               DATE NOT NULL,
         veterinario         VARCHAR(100) NOT NULL,
-        observaciones       TEXT,
+        observaciones       TEXT NOT NULL,
         estado              ENUM('Registrada', 'En atencion', 'Finalizada', 'Cancelada') NOT NULL DEFAULT 'Registrada',
         costo_calculado     DECIMAL(10,2) NOT NULL,
         id_mascota          INT NOT NULL,
