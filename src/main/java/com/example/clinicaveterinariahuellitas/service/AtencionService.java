@@ -4,11 +4,11 @@ import com.example.clinicaveterinariahuellitas.dao.AtencionDAO;
 import com.example.clinicaveterinariahuellitas.dao.AtencionDAOMySQL;
 import com.example.clinicaveterinariahuellitas.dao.MascotaDAO;
 import com.example.clinicaveterinariahuellitas.interfaces.ICalculable;
-import com.example.clinicaveterinariahuellitas.model.Atencion;
-import com.example.clinicaveterinariahuellitas.model.Mascota;
+import com.example.clinicaveterinariahuellitas.model.*;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
+
 
 public class AtencionService {
     private AtencionDAO atencionDAO = new AtencionDAOMySQL();
@@ -53,6 +53,7 @@ public class AtencionService {
 
         //todas las atenciones nuevas inician como registrada
         nueva.setEstado("REGISTRADA");
+        validarLimites(nueva, null);
         // si la mascota es nueva la id se guarda como 0 primero en MySQL
         Mascota mascota = nueva.getMascota();
         if (mascota.getId() == 0){
@@ -77,6 +78,7 @@ public class AtencionService {
         }
 
         Mascota mascotaActual = editada.getMascota();
+        validarLimites(editada, editada.getCodigo());
         if(mascotaActual.getId()==0){
             mascotaDAO.insertar(mascotaActual);
         }
@@ -131,4 +133,53 @@ public class AtencionService {
             atencionDAO.actualizar(a);
         }
     }
+    // Valida los limites
+    private void validarLimites(Atencion atencion, String codigoExcluir){
+        List<Atencion> todas = atencionDAO.obtenerTodos();
+
+        int totalMascota = 0;
+        int totalTipoActivo = 0;
+
+        for(Atencion existente : todas){
+            if(codigoExcluir != null && existente.getCodigo().equalsIgnoreCase(codigoExcluir)){
+                continue;
+            }
+            if(existente.getMascota().getId() == atencion.getMascota().getId()){
+                totalMascota++;
+            }
+            if(existente.getClass().equals(atencion.getClass()) && existente.getEstado() != null
+                && !existente.getEstado().equalsIgnoreCase("FINALIZADA")
+                && !existente.getEstado().equalsIgnoreCase("CANCELADA")){
+               totalTipoActivo++;
+            }
+        }
+        if (totalMascota >= 5){
+            throw new IllegalArgumentException("Esta mascota ya tiene el maximo de 5 atenciones registradas.");
+        }
+        int limite = obtenerLimitePorTipo(atencion);
+
+        if(esActiva(atencion) && totalTipoActivo >= limite){
+            throw new IllegalArgumentException("Se alcanzo la capacidad maxima de este tipo de atencion.");
+        }
+    }
+
+    private int obtenerLimitePorTipo(Atencion atencion){
+        if(atencion instanceof ConsultaMedica){
+            return  10;
+        }
+        if(atencion instanceof Vacunacion){
+            return 15;
+        }
+        if(atencion instanceof Peluqueria){
+            return 8;
+        }
+        throw new IllegalArgumentException("Tipo de atencion no valido.");
+    }
+
+    private boolean esActiva(Atencion atencion){
+        return !atencion.getEstado().equalsIgnoreCase("FINALIZADA")
+            && !atencion.getEstado().equalsIgnoreCase("CANCELADA");
+    }
+
+
 }
