@@ -6,8 +6,8 @@ import java.sql.SQLException;
 
 public class ConexionBD {
     private static final String URL = "jdbc:mysql://localhost:3306/clinica_huellitas";
-    private static final String USER = "root";
-    private static final String PASSWORD = "system";
+    private static final String USER = "-----";// ingresar nombre
+    private static final String PASSWORD = "*****";//ingresar clave
 
     public static Connection conectar() throws SQLException{
         return DriverManager.getConnection(URL, USER, PASSWORD);
