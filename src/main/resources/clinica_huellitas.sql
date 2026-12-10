@@ -1,5 +1,5 @@
-DROP TABLE IF EXISTS atencion;
-DROP TABLE IF EXISTS mascota;
+/*DROP TABLE IF EXISTS atencion;
+DROP TABLE IF EXISTS mascota;*/
 
 
 CREATE DATABASE IF NOT EXISTS  clinica_huellitas;
