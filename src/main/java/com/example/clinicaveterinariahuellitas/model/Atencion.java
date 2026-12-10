@@ -93,7 +93,7 @@ public abstract class Atencion {
             throw new IllegalArgumentException("El nombre del veterinario es obligatorio");
         }
 
-        this.veterinario = veterinario;
+        this.veterinario = veterinario.trim();
     }
 
     public void setMascota(Mascota mascota){

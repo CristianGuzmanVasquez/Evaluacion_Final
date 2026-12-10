@@ -108,7 +108,7 @@
 
                 <Label styleClass="label-campo" text="Nombre del dueño:" />
                 <TextField fx:id="nombreDuenoField" />
-                <Label styleClass="label-campo" text="Telélefon del dueño (9 dígitos):" />
+                <Label styleClass="label-campo" text="Teléfono del dueño (9 dígitos):" />
                 <TextField fx:id="telefonoDuenoField" promptText="Ej: 912345678" />
             </VBox>
 
